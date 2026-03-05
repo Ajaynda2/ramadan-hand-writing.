@@ -1,0 +1,101 @@
+<!DOCTYPE html><html>
+<head>
+<title>Ramadan Animation</title><style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(#020111,#191621);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+/* Moon */
+.moon{
+position:absolute;
+top:80px;
+right:120px;
+width:120px;
+height:120px;
+background:#fff;
+border-radius:50%;
+box-shadow:0 0 40px white;
+}
+
+/* Stars */
+.star{
+position:absolute;
+color:white;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* Writing text */
+#text{
+font-size:40px;
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+padding-right:6px;
+}
+
+/* Roses */
+.rose{
+position:absolute;
+bottom:-50px;
+font-size:30px;
+animation:grow 8s linear infinite;
+}
+
+@keyframes grow{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+</style></head><body><div class="moon"></div><h1 id="text"></h1><script>
+
+/* Typewriter effect */
+let message="🌙 Ramadan Mubarak! May your life be filled with blessings, peace and happiness.";
+let i=0;
+
+function writeText(){
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(writeText,80);
+}
+}
+
+writeText();
+
+/* Stars */
+for(let i=0;i<40;i++){
+let star=document.createElement("div");
+star.className="star";
+star.innerHTML="⭐";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+document.body.appendChild(star);
+}
+
+/* Roses */
+for(let i=0;i<12;i++){
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"%";
+rose.style.animationDuration=(6+Math.random()*6)+"s";
+document.body.appendChild(rose);
+}
+
+</script></body>
+</html>
